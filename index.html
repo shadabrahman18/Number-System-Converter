@@ -1,58 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Number System Converter</title>
-
+    <meta name="description" content="Convert numbers between Binary, Decimal, Octal and Hexadecimal easily.">
+    <title>Number System Pro | Converter</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="container">
+    <header class="navbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">01</span>
+            Number<span>Pro</span>
+        </a>
 
-        <h1>Number System Converter</h1>
+        <button id="themeToggle" class="theme-btn"
+            aria-label="Toggle theme">☀</button>
+    </header>
 
-        <p>Convert Binary, Decimal, Octal and Hexadecimal</p>
+    <main class="container">
 
-        <label>Enter Number:</label>
-        <input type="text" id="number" placeholder="Enter your number">
+        <section class="hero">
+            <span class="tag">SMART NUMBER CONVERTER</span>
+            <h1>Number System <span>Converter</span></h1>
+            <p>Convert numbers between Binary, Decimal, Octal and Hexadecimal instantly.</p>
+        </section>
 
-        <label>Select Number System:</label>
+        <section class="converter-card">
 
-        <select id="system">
-            <option value="2">Binary</option>
-            <option value="10">Decimal</option>
-            <option value="8">Octal</option>
-            <option value="16">Hexadecimal</option>
-        </select>
+            <form id="converterForm">
+                <label for="numberInput">Enter your number</label>
 
-        <button onclick="convertNumber()">Convert</button>
+                <input
+                    type="text"
+                    id="numberInput"
+                    placeholder="e.g. 1010"
+                    autocomplete="off"
+                    spellcheck="false"
+                    required
+                >
 
-        <button onclick="clearData()">Clear</button>
+                <label for="numberSystem">Select number system</label>
 
-        <div id="result">
+                <select id="numberSystem">
+                    <option value="2">Binary (Base 2)</option>
+                    <option value="10">Decimal (Base 10)</option>
+                    <option value="8">Octal (Base 8)</option>
+                    <option value="16">Hexadecimal (Base 16)</option>
+                </select>
 
-            <h3>Conversion Results</h3>
+                <div class="button-group">
+                    <button type="submit" class="btn primary">
+                        Convert Now →
+                    </button>
 
-            <p>Binary: <span id="binary">-</span></p>
+                    <button type="button" id="clearBtn" class="btn secondary">
+                        Clear
+                    </button>
+                </div>
+            </form>
 
-            <p>Decimal: <span id="decimal">-</span></p>
+            <div id="errorMessage" class="error-message" role="alert"></div>
 
-            <p>Octal: <span id="octal">-</span></p>
+            <section class="results">
+                <div class="results-heading">
+                    <div>
+                        <span class="tag">CONVERSION OUTPUT</span>
+                        <h2>Your Results</h2>
+                    </div>
 
-            <p>Hexadecimal: <span id="hexadecimal">-</span></p>
+                    <span class="result-icon">✓</span>
+                </div>
 
-        </div>
+                <div class="result-grid">
 
-        <p id="error"></p>
+                    <article class="result-item">
+                        <div class="result-label">
+                            <span class="base-icon">01</span>
+                            <span>Binary</span>
+                            <button class="copy-btn" data-copy="binary"
+                                type="button">Copy</button>
+                        </div>
+                        <p id="binary" class="result-value">—</p>
+                    </article>
 
-    </div>
+                    <article class="result-item">
+                        <div class="result-label">
+                            <span class="base-icon">10</span>
+                            <span>Decimal</span>
+                            <button class="copy-btn" data-copy="decimal"
+                                type="button">Copy</button>
+                        </div>
+                        <p id="decimal" class="result-value">—</p>
+                    </article>
+
+                    <article class="result-item">
+                        <div class="result-label">
+                            <span class="base-icon">08</span>
+                            <span>Octal</span>
+                            <button class="copy-btn" data-copy="octal"
+                                type="button">Copy</button>
+                        </div>
+                        <p id="octal" class="result-value">—</p>
+                    </article>
+
+                    <article class="result-item">
+                        <div class="result-label">
+                            <span class="base-icon">16</span>
+                            <span>Hexadecimal</span>
+                            <button class="copy-btn" data-copy="hexadecimal"
+                                type="button">Copy</button>
+                        </div>
+                        <p id="hexadecimal" class="result-value">—</p>
+                    </article>
+
+                </div>
+            </section>
+
+            <p id="statusMessage" class="status-message"
+                aria-live="polite"></p>
+
+        </section>
+
+        <footer>
+            <p>Built with <span>♥</span> by Shadab Rahman</p>
+            <small>Number System Pro · 2026</small>
+        </footer>
+
+    </main>
 
     <script src="script.js"></script>
-
 </body>
 </html>
