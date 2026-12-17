@@ -1,48 +1,169 @@
-function convertNumber() {
+const form = document.getElementById("converterForm");
+const input = document.getElementById("numberInput");
+const system = document.getElementById("numberSystem");
+const clearBtn = document.getElementById("clearBtn");
+const errorMessage = document.getElementById("errorMessage");
+const statusMessage = document.getElementById("statusMessage");
+const themeToggle = document.getElementById("themeToggle");
 
-    let input = document.getElementById("number").value.trim();
+const resultElements = {
+    binary: document.getElementById("binary"),
+    decimal: document.getElementById("decimal"),
+    octal: document.getElementById("octal"),
+    hexadecimal: document.getElementById("hexadecimal")
+};
 
-    let base = Number(document.getElementById("system").value);
+// Convert input into decimal
+function convertToDecimal(value, base) {
+    value = value.trim().toUpperCase();
 
-    let error = document.getElementById("error");
+    let sign = 1n;
 
-    if (input === "") {
-        error.innerText = "Please enter a number!";
-        return;
+    if (value.startsWith("-")) {
+        sign = -1n;
+        value = value.slice(1);
+    } else if (value.startsWith("+")) {
+        value = value.slice(1);
     }
 
-    let decimal = parseInt(input, base);
-
-    if (!Number.isSafeInteger(decimal) || decimal < 0 ||
-        decimal.toString(base).toLowerCase() !== input.toLowerCase()) {
-
-        error.innerText = "Invalid number for selected system!";
-        return;
+    if (!value) {
+        throw new Error("Please enter a number.");
     }
 
-    error.innerText = "";
+    let result = 0n;
 
-    document.getElementById("binary").innerText =
-        decimal.toString(2);
+    for (const char of value) {
+        const digit = parseInt(char, 16);
 
-    document.getElementById("decimal").innerText =
-        decimal.toString(10);
+        if (
+            Number.isNaN(digit) ||
+            digit < 0 ||
+            digit >= base
+        ) {
+            throw new Error(
+                `Invalid digit "${char}" for base ${base}.`
+            );
+        }
 
-    document.getElementById("octal").innerText =
-        decimal.toString(8);
+        result = result * BigInt(base) + BigInt(digit);
+    }
 
-    document.getElementById("hexadecimal").innerText =
-        decimal.toString(16).toUpperCase();
+    return result * sign;
 }
 
-function clearData() {
+// Convert number
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-    document.getElementById("number").value = "";
+    errorMessage.textContent = "";
+    statusMessage.textContent = "";
 
-    document.getElementById("binary").innerText = "-";
-    document.getElementById("decimal").innerText = "-";
-    document.getElementById("octal").innerText = "-";
-    document.getElementById("hexadecimal").innerText = "-";
+    try {
+        const value = input.value;
+        const base = Number(system.value);
 
-    document.getElementById("error").innerText = "";
+        const decimalNumber = convertToDecimal(value, base);
+
+        resultElements.binary.textContent =
+            decimalNumber.toString(2);
+
+        resultElements.decimal.textContent =
+            decimalNumber.toString(10);
+
+        resultElements.octal.textContent =
+            decimalNumber.toString(8);
+
+        resultElements.hexadecimal.textContent =
+            decimalNumber.toString(16).toUpperCase();
+
+        statusMessage.textContent =
+            "✓ Conversion completed successfully!";
+
+    } catch (error) {
+        errorMessage.textContent = error.message;
+
+        Object.values(resultElements).forEach(element => {
+            element.textContent = "—";
+        });
+    }
+});
+
+// Clear button
+clearBtn.addEventListener("click", function() {
+    input.value = "";
+
+    Object.values(resultElements).forEach(element => {
+        element.textContent = "—";
+    });
+
+    errorMessage.textContent = "";
+    statusMessage.textContent = "";
+
+    input.focus();
+});
+
+// Copy results
+document.querySelectorAll(".copy-btn").forEach(button => {
+    button.addEventListener("click", async function() {
+        const key = this.dataset.copy;
+        const value = resultElements[key].textContent;
+
+        if (value === "—") {
+            statusMessage.textContent =
+                "Convert a number first.";
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(value);
+
+            statusMessage.textContent =
+                key.charAt(0).toUpperCase() +
+                key.slice(1) +
+                " copied successfully!";
+
+        } catch {
+            statusMessage.textContent =
+                "Copy failed. Please copy manually.";
+        }
+    });
+});
+
+// Dark and Light theme
+function setTheme(isDark) {
+    document.body.classList.toggle("light", !isDark);
+
+    themeToggle.textContent = isDark ? "☀" : "☾";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
 }
+
+let savedTheme = "dark";
+
+try {
+    savedTheme =
+        localStorage.getItem("numberProTheme") || "dark";
+} catch (error) {
+    savedTheme = "dark";
+}
+
+setTheme(savedTheme === "dark");
+
+themeToggle.addEventListener("click", function() {
+    const isDark =
+        document.body.classList.contains("light");
+
+    setTheme(isDark);
+
+    try {
+        localStorage.setItem(
+            "numberProTheme",
+            isDark ? "dark" : "light"
+        );
+    } catch (error) {
+        // Theme still works without local storage
+    }
+});
