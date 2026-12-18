@@ -1,6 +1,6 @@
 🔢 Number System Converter
 
-A simple, interactive, and modern Number System Converter built using HTML, CSS, and JavaScript.
+An interactive and modern Number System Converter built using HTML, CSS, and JavaScript.
 
 This project allows users to convert numbers between different number systems quickly and accurately through an easy-to-use interface.
 
@@ -45,6 +45,10 @@ It also demonstrates how JavaScript can be used to perform number system convers
 📂 Project Repository
 
 "View Source Code on GitHub" (https://github.com/shadabrahman18/Number-System-Converter)
+
+Direct Repository URL:
+https://github.com/shadabrahman18/Number-System-Converter
+
 👨‍💻 Developer
 
 Built by Shadab Rahman
