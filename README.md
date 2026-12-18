@@ -1,40 +1,51 @@
-⚡ Number Base Converter
+🔢 Number System Converter
 
-A modern, fast, and user-friendly Number Base Converter designed to make number system conversions simple and effortless.
+A simple, interactive, and modern Number System Converter built using HTML, CSS, and JavaScript.
 
-This web-based tool allows users to instantly convert numbers between four commonly used number systems: Binary, Octal, Decimal, and Hexadecimal. Simply enter a number, select its input base, and get all converted results in real time.
+This project allows users to convert numbers between different number systems quickly and accurately through an easy-to-use interface.
 
-✨ Key Features
+🚀 Features
 
-- Multiple Number Systems: Supports Binary, Octal, Decimal, and Hexadecimal.
-- Real-Time Conversion: Automatically updates conversion results as you type.
-- Easy to Use: Simple and intuitive user interface.
-- Copy Results: Copy converted values with a single click.
-- Input Validation: Helps ensure valid numbers for the selected base.
-- Responsive Design: Designed for a smooth experience across different screen sizes.
+- Binary to Decimal Conversion
+- Decimal to Binary Conversion
+- Binary to Octal Conversion
+- Octal to Binary Conversion
+- Decimal to Octal Conversion
+- Octal to Decimal Conversion
+- Decimal to Hexadecimal Conversion
+- Hexadecimal to Decimal Conversion
+- Real-time Number Conversion
+- User-friendly Interface
+- Modern UI Design
+- Responsive Design
 
 🛠️ Technologies Used
 
-- HTML5 – Structure
-- CSS3 – Styling and Layout
-- JavaScript – Conversion Logic and Functionality
+- HTML5
+- CSS3
+- JavaScript
 
 🎯 Project Objective
 
-The main objective of this project is to provide a simple and efficient tool for understanding and converting numbers between different number systems. It is especially useful for students, programmers, and electronics enthusiasts.
+The main objective of this project is to understand different number systems and their conversion methods, including Binary, Decimal, Octal, and Hexadecimal.
 
-🚀 How to Use
+It also demonstrates how JavaScript can be used to perform number system conversions interactively.
 
-1. Open the Number Base Converter.
-2. Select the input number system.
-3. Enter the number you want to convert.
-4. View the converted results instantly.
-5. Copy any result with one click.
+💻 How to Run
+
+1. Clone or download this repository.
+2. Open the project folder.
+3. Open "index.html" in your web browser.
+4. Start converting numbers between different number systems.
+
+🌐 Live Demo
+
+"Click Here to Open Number System Converter" (https://shadabrahman18.github.io/Number-System-Converter/)
+
+📂 Project Repository
+
+"View Source Code on GitHub" (https://github.com/shadabrahman18/Number-System-Converter)
 
 👨‍💻 Developer
 
-Shadab Rahman
-
----
-
-Making number system conversion easier, faster, and smarter.
+Built by Shadab Rahman
