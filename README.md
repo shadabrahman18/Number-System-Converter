@@ -46,9 +46,6 @@ It also demonstrates how JavaScript can be used to perform number system convers
 
 "View Source Code on GitHub" (https://github.com/shadabrahman18/Number-System-Converter)
 
-Direct Repository URL:
-https://github.com/shadabrahman18/Number-System-Converter
-
 👨‍💻 Developer
 
 Built by Shadab Rahman
